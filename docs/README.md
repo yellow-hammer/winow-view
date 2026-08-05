@@ -4,11 +4,15 @@
 сборщика JS. [htmx](https://htmx.org) и [Alpine.js](https://alpinejs.dev) поставляются вместе с пакетом и раздаются
 как статика, поэтому в проекте не появляется ни `node_modules`, ни шага сборки.
 
-```
-      hx-post="/задачи"                        HX-Trigger: задачаДобавлена
-браузер ──────────────────► winow ──► winow-view ──────────────────────► браузер
-                                          │
-                                     фрагмент HTML
+```mermaid
+sequenceDiagram
+  participant Browser as браузер
+  participant Winow as winow
+  participant View as winow-view
+
+  Browser->>Winow: hx-post /задачи
+  Winow->>View: запрос
+  View-->>Browser: фрагмент HTML<br/>HX-Trigger: задачаДобавлена
 ```
 
 ## 1. Разделы документации
