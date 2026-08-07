@@ -98,5 +98,5 @@ htmx предлагает другой путь: сервер отдаёт HTML,
 
 ## Смотри также
 
-* [Публичный API](../api/index.md)
-* [Обзор документации](../README.md)
+* [Публичный API](/api/winow-view/index.md)
+* [Обзор документации](https://github.com/yellow-hammer/winow-view/blob/main/docs/README.md)
