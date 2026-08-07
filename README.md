@@ -1,5 +1,11 @@
 # winow-view
 
+<!-- Заглушка: подставить идентификатор репозитория в OpenYellow
+[![OpenYellow](https://openyellow.openintegrations.dev/data/badges/ID.svg)](https://openyellow.org/grid?filter=top&repo=ID)
+-->
+[![telegram chat](https://img.shields.io/badge/telegram-chat-green.svg)](https://t.me/wonder_yellow)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/yellow-hammer/winow-view)
+
 Тонкий фронт-слой для веб-сервера [winow](https://github.com/autumn-library/winow): интерактивный интерфейс без сборщика JS.
 
 [htmx](https://htmx.org) и [Alpine.js](https://alpinejs.dev) поставляются вместе с пакетом и раздаются как статика, поэтому в проекте не появляется ни `node_modules`, ни шага сборки. Сервер отдаёт HTML - htmx подставляет его в нужный элемент страницы, Alpine.js отвечает за локальное состояние вроде раскрытого меню. Всё, что нужно от сервера: понять, что запрос пришёл от htmx, сформировать фрагмент разметки и выставить пару заголовков.
