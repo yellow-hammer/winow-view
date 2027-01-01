@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Доставка заказа</title>
+	<style>
+		body { margin: 0; padding: 5%; background: #eef3fc; color: #152548; font: 16px "Segoe UI", sans-serif; }
+		main { max-width: 560px; margin: auto; padding: min(6%, 36px); border-radius: 22px; background: white; box-shadow: 0 8px 26px #24468b12; }
+		header { display: flex; align-items: center; justify-content: space-between; }
+		small { color: #425f9b; font-size: 13px; font-weight: 600; }
+		h1 { margin: 4px 0 0; font-size: clamp(20px, 5vw, 32px); letter-spacing: -.04em; }
+		svg { width: 36%; max-width: 174px; }
+		ol { display: flex; margin: 30px -5% 0; padding: 0; list-style: none; }
+		li { flex: 1; position: relative; text-align: center; font-size: clamp(11px, 2.4vw, 15px); color: #65728b; }
+		li::before { content: ""; display: block; width: 22px; height: 22px; margin: 0 auto 10px; border-radius: 50%; background: #e4eaf5; }
+		li + li::after { content: ""; position: absolute; top: 10px; right: calc(50% + 15px); width: calc(100% - 30px); height: 2px; background: #e4eaf5; }
+		.done::before { content: "✓"; background: #265bea; color: white; font: bold 15px/22px "Segoe UI", sans-serif; }
+		.done::after, [aria-current="step"]::after { background: #265bea; }
+		[aria-current="step"] { color: #204fdb; font-weight: 700; }
+		[aria-current="step"]::before { background: white; box-shadow: inset 0 0 0 6px #265bea, 0 0 0 5px #e4ecff; }
+	</style>
+</head>
+<body>
+	<main>
+		<header>
+			<div>
+				<small>Доставка курьером</small>
+				<h1>Заказ № {{ Формат(Модель.Номер, "ЧГ=0") }}</h1>
+			</div>
+			<svg viewBox="0 0 174 88" aria-hidden="true">
+				<path d="M5 61C22 23 73 70 107 52S131 21 148 24" fill="none" stroke="#90acf7" stroke-width="2" stroke-dasharray="5 5"/>
+				<path d="M148 43S132 27 132 18a16 16 0 0 1 32 0c0 9-16 25-16 25Z" fill="#285aed"/>
+				<circle cx="148" cy="18" r="6" fill="white"/>
+				<path d="M33 33L70 16L107 33L70 51Z" fill="#ffda86"/>
+				<path d="M33 33L70 51V87L33 68Z" fill="#ffb448"/>
+				<path d="M107 33L70 51V87L107 68Z" fill="#f18a30"/>
+				<path d="M46 27L57 22L94 39V54L83 59V44Z" fill="#fff1cd"/>
+				<path d="M42 56L55 63V68L42 61Z" fill="#995021"/>
+			</svg>
+		</header>
+		<ol>
+			{% Этапы = СтрРазделить("Принят,Собран,В пути,Доставлен", ","); %}
+			{% Для Индекс = 1 По Этапы.Количество() Цикл %}
+				<li class="{{ ?(Индекс < Модель.Этап, "done", "") }}"
+					aria-current="{{ ?(Индекс = Модель.Этап, "step", "false") }}">{{ Этапы[Индекс - 1] }}</li>
+			{% КонецЦикла; %}
+		</ol>
+	</main>
+</body>
+</html>

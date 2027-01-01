@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Каталог товаров</title>
+	<link rel="icon" href="data:,">
+	<script src="/shop/htmx.min.js" defer></script>
+	<style>
+		body { background: #eef3fc; margin: 0; padding: 5%; color: #152548; font: 16px "Segoe UI", sans-serif; }
+		main { max-width: 560px; margin: auto; padding: min(5%, 28px); background: white; border-radius: 22px; box-shadow: 0 8px 26px #24468b12; }
+		h1 { margin: 0 0 18px; font-size: 24px; letter-spacing: -.03em; }
+		input { width: 100%; padding: 10px 14px 10px 40px; font: inherit; border: 1px solid #bdcbe3; border-radius: 10px; }
+		svg { position: absolute; margin: 12px; color: #64799e; }
+		input:focus { outline: 2px solid #265bea; outline-offset: -1px; }
+		ul { list-style: none; padding: 0; margin: 12px 0 0; }
+		li { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+		li + li { border-top: 1px solid #e4eaf5; }
+		li[style]::before {
+			content: ""; flex: 0 0 24px; height: 31px; border-radius: 3px 5px 5px 3px;
+			background: linear-gradient(white, white) 8px 6px / 11px 5px no-repeat var(--цвет);
+			box-shadow: inset 4px 0 #0002, inset 0 -3px #0002;
+		}
+		b { margin-left: auto; white-space: nowrap; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Каталог товаров</h1>
+		<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+			<circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/>
+		</svg>
+		<input type="search" name="q" value="{{ Модель.Запрос }}" placeholder="Поиск по названию" aria-label="Поиск по названию"
+			hx-get="/shop/products" hx-trigger="input changed delay:200ms" hx-target="#products">
+		<ul id="products" aria-live="polite">@Контент</ul>
+	</main>
+</body>
+</html>
